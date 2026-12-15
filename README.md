@@ -37,15 +37,11 @@ $env:VCPKG_ROOT = "C:\src\vcpkg"
 ```
 
 The vcpkg manifest installs libusb automatically; this repository builds its
-Windows-compatible libuvc source from `third_party/libuvc`. Configure and build
-with:
-
-```powershell
-cmake --preset windows-vcpkg
-cmake --build build-vcpkg-vs2019 --config Release
-```
+Windows-compatible libuvc source from `third_party/libuvc`.
 
 ## Build
+
+### macOS
 
 The default build does not use OpenCV:
 
@@ -62,8 +58,18 @@ cmake --build build-preview
 ```
 
 The resulting executable is `build/libuvc_util` or
-`build-preview/libuvc_util` (or `build-vcpkg-vs2019/Release/libuvc_util.exe` on
-Windows). On Windows, the preview option is not supported.
+`build-preview/libuvc_util`
+
+### Windows
+
+Configure and build with:
+
+```powershell
+cmake --preset windows-vcpkg
+cmake --build build-vcpkg-vs2019 --config Release
+```
+
+The resulting executable is `build-vcpkg-vs2019/Release/libuvc_util.exe`. On Windows, the preview option is not supported.
 If libusb is installed outside Homebrew's standard prefix, pass its pkg-config
 location when configuring, for example:
 
