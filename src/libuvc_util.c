@@ -576,7 +576,8 @@ int main(int argc, char **argv) {
 
   while (keep_running) {
     uvc_frame_t *frame = NULL;
-    result = uvc_stream_get_frame(stream, &frame, 100000);
+    int32_t timeout_us = 1000000; // 1 second
+    result = uvc_stream_get_frame(stream, &frame, timeout_us);
     if (result == UVC_ERROR_TIMEOUT) {
       debug_log(&options, "uvc_stream_get_frame timeout");
       continue;
