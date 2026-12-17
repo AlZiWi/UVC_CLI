@@ -88,6 +88,13 @@ To view all options, run without arguments:
 ./build/libuvc_util
 ```
 
+Print the release version:
+
+```sh
+./build/libuvc_util -version
+./build/libuvc_util -v
+```
+
 List connected cameras:
 
 ```sh

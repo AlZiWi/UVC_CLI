@@ -11,9 +11,13 @@
 #include <string.h>
 #ifdef _WIN32
 #include <direct.h>
+#include <fcntl.h>
+#include <io.h>
 #else
 #include <sys/stat.h>
 #endif
+
+#define UVC_CLI_VERSION "V1.1.1"
 
 //cmake --build ./build --target libuvc_util
 
@@ -71,6 +75,7 @@ static int create_output_directory(const char *path) {
 static void usage(const char *program) {
   fprintf(stderr,
       "Usage: %s <camera_name> [options]\n"
+      "  -version, -v            Print release version\n"
       "  -list                   List available cameras\n"
       "  -resx=<pixels>          Requested width\n"
       "  -resy=<pixels>          Requested height\n"
@@ -321,6 +326,11 @@ int main(int argc, char **argv) {
   int fps = 0;
   int exit_code = 1;
 
+  if (argc == 2 &&
+      (!strcmp(argv[1], "-version") || !strcmp(argv[1], "-v"))) {
+    puts(UVC_CLI_VERSION);
+    return 0;
+  }
 
   if (!parse_options(argc, argv, &options)) {
     usage(argv[0]);
@@ -546,6 +556,12 @@ int main(int argc, char **argv) {
     uvc_perror(result, "uvc_stream_open_ctrl");
     goto cleanup;
   }
+#ifdef _WIN32
+  if (options.stream && _setmode(_fileno(stdout), _O_BINARY) == -1) {
+    perror("_setmode(stdout, _O_BINARY)");
+    goto cleanup;
+  }
+#endif
   result = uvc_stream_start(stream, NULL, NULL, 0);
   if (result < 0) {
     fprintf(stderr, "uvc_stream_start failed with error code %d\n", result);
